@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 
 import { LegalDocument } from '@/components/elements/legal/LegalDocument'
 import { LEGAL_LINKS } from '@/config/legal'
-import { getLegalDictionary, getRequestLocale } from '@/lib/dictionary.service'
-import { getAlternates } from '@/lib/metadata.utils'
+import { getDictionary, getLegalDictionary, getRequestLocale } from '@/lib/dictionary.service'
+import { getPageMetadata } from '@/lib/metadata.utils'
 
 const DESCRIPTIONS = {
   ru: 'Политика обработки персональных данных студии dialog: какие данные собираются, зачем и как с ними обращаются.',
@@ -12,11 +12,11 @@ const DESCRIPTIONS = {
 
 export const generateMetadata = async (): Promise<Metadata> => {
   const locale = await getRequestLocale()
-  return {
+  return getPageMetadata(locale, getDictionary(locale).meta, {
+    path: LEGAL_LINKS.privacy,
     title: getLegalDictionary(locale).privacy.title,
-    description: DESCRIPTIONS[locale],
-    alternates: getAlternates(locale, LEGAL_LINKS.privacy)
-  }
+    description: DESCRIPTIONS[locale]
+  })
 }
 
 export default async function PrivacyPage() {

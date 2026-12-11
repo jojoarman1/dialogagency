@@ -30,7 +30,7 @@ export const Chat = () => {
   const isSendSpread = chatForm.state.isSending || chatForm.state.isSendError
 
   return (
-    <div ref={chat.refs.rootRef} className='font-sans'>
+    <div ref={chat.refs.rootRef} className='font-sans' data-nosnippet=''>
       {/* The blend goes on this fixed wrapper: it is the stacking context, so blending only the
           buttons inside it would mix them with its empty background */}
       <div className='fixed bottom-[calc(24*var(--text-unit)+var(--chat-footer-offset,0px))] left-[calc(24*var(--text-unit))] z-40 flex gap-[calc(6*var(--text-unit))] mix-blend-difference'>

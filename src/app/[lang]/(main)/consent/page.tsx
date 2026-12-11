@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 
 import { LegalDocument } from '@/components/elements/legal/LegalDocument'
 import { LEGAL_LINKS } from '@/config/legal'
-import { getLegalDictionary, getRequestLocale } from '@/lib/dictionary.service'
-import { getAlternates } from '@/lib/metadata.utils'
+import { getDictionary, getLegalDictionary, getRequestLocale } from '@/lib/dictionary.service'
+import { getPageMetadata } from '@/lib/metadata.utils'
 
 const DESCRIPTIONS = {
   ru: 'Согласие на обработку персональных данных при отправке заявки через сайт студии dialog.',
@@ -12,11 +12,11 @@ const DESCRIPTIONS = {
 
 export const generateMetadata = async (): Promise<Metadata> => {
   const locale = await getRequestLocale()
-  return {
+  return getPageMetadata(locale, getDictionary(locale).meta, {
+    path: LEGAL_LINKS.consent,
     title: getLegalDictionary(locale).consent.title,
-    description: DESCRIPTIONS[locale],
-    alternates: getAlternates(locale, LEGAL_LINKS.consent)
-  }
+    description: DESCRIPTIONS[locale]
+  })
 }
 
 export default async function ConsentPage() {

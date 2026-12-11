@@ -5,11 +5,10 @@ import { notFound } from 'next/navigation'
 import { CookieConsent } from '@/components/layout/CookieConsent'
 import { DictionaryProvider } from '@/components/layout/DictionaryProvider'
 import { GrainOverlay } from '@/components/layout/GrainOverlay'
-import { LOCALES, type Locale, OPEN_GRAPH_LOCALES } from '@/config/locale.constants'
+import { LOCALES } from '@/config/locale.constants'
 import { SITE_CONFIG } from '@/config/site'
-import { getDictionary, getRequestLocale } from '@/lib/dictionary.service'
+import { getDictionary } from '@/lib/dictionary.service'
 import { hasLocale } from '@/lib/locale.utils'
-import { getAlternates } from '@/lib/metadata.utils'
 
 import '../globals.css'
 
@@ -24,54 +23,18 @@ const ibmPlexMono = IBM_Plex_Mono({
   subsets: ['latin', 'cyrillic']
 })
 
-// Static files, not opengraph-image.png: that file convention can't take a translated alt
-const OPEN_GRAPH_IMAGE_URLS: Record<Locale, string> = {
-  ru: '/og.png',
-  en: '/og-en.png'
-}
-const OPEN_GRAPH_IMAGE_SIZE = { width: 1200, height: 630 }
-
 export const generateStaticParams = () => LOCALES.map(lang => ({ lang }))
 
-export const generateMetadata = async (): Promise<Metadata> => {
-  const locale = await getRequestLocale()
-  const { meta } = getDictionary(locale)
-  const image = {
-    url: OPEN_GRAPH_IMAGE_URLS[locale],
-    ...OPEN_GRAPH_IMAGE_SIZE,
-    alt: meta.ogAlt
-  }
-
-  return {
-    metadataBase: new URL(SITE_CONFIG.url),
-    title: { default: meta.title, template: `%s - ${SITE_CONFIG.name}` },
-    description: meta.description,
-    applicationName: SITE_CONFIG.name,
-    alternates: getAlternates(locale, '/'),
-    openGraph: {
-      type: 'website',
-      locale: OPEN_GRAPH_LOCALES[locale],
-      alternateLocale: LOCALES.filter(other => other !== locale).map(
-        other => OPEN_GRAPH_LOCALES[other]
-      ),
-      siteName: SITE_CONFIG.name,
-      title: meta.title,
-      description: meta.description,
-      images: [image]
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: meta.title,
-      description: meta.description,
-      images: [image]
-    },
-    // No index/follow: it would contradict the noindex Next.js adds to 404 pages
-    robots: {
-      googleBot: {
-        'max-image-preview': 'large',
-        'max-snippet': -1,
-        'max-video-preview': -1
-      }
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_CONFIG.url),
+  title: SITE_CONFIG.name,
+  applicationName: SITE_CONFIG.name,
+  // No index/follow: it would contradict the noindex Next.js adds to 404 pages
+  robots: {
+    googleBot: {
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1
     }
   }
 }
