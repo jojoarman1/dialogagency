@@ -69,7 +69,7 @@ export const usePrismRenderer = (params: UsePrismRendererParams) => {
       if (!frame) frame = requestAnimationFrame(render)
     }
 
-    // The word reuses the page's Geist, so it can only be drawn once that font is loaded
+    // Wait for the page font so the canvas doesn't cache the fallback glyphs.
     const drawText = async () => {
       await document.fonts.ready
       if (isCancelled) return

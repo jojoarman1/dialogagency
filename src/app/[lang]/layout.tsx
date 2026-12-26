@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
-import { Geist, IBM_Plex_Mono } from 'next/font/google'
+import { IBM_Plex_Mono } from 'next/font/google'
+import localFont from 'next/font/local'
 import { notFound } from 'next/navigation'
 
 import { CookieConsent } from '@/components/layout/CookieConsent'
@@ -12,9 +13,14 @@ import { hasLocale } from '@/lib/locale.utils'
 
 import '../globals.css'
 
-const geistSans = Geist({
-  variable: '--font-geist-sans',
-  subsets: ['latin', 'cyrillic']
+const joliSans = localFont({
+  variable: '--font-joli-sans',
+  src: [
+    { path: '../fonts/JoliSans-Light.woff2', weight: '300' },
+    { path: '../fonts/JoliSans-Regular.woff2', weight: '400' },
+    { path: '../fonts/JoliSans-Medium.woff2', weight: '500' },
+    { path: '../fonts/JoliSans-Bold.woff2', weight: '700' }
+  ]
 })
 
 const ibmPlexMono = IBM_Plex_Mono({
@@ -54,10 +60,7 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
   if (!hasLocale(lang)) notFound()
 
   return (
-    <html
-      lang={lang}
-      className={`${geistSans.variable} ${ibmPlexMono.variable} h-full antialiased`}
-    >
+    <html lang={lang} className={`${joliSans.variable} ${ibmPlexMono.variable} h-full antialiased`}>
       <body className='min-h-full flex flex-col'>
         <DictionaryProvider locale={lang} dictionary={getDictionary(lang)}>
           {children}

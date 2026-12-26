@@ -26,7 +26,7 @@ export const ProjectCard = ({ project, texts, visitSiteLabel, counter }: Project
       <p className='text-[calc(12*var(--text-unit))] leading-[calc(16*var(--text-unit))] font-light tracking-[calc(-0.18*var(--text-unit))] text-foreground/60'>
         [{counter}]
       </p>
-      <h3 className='mt-2 text-[calc(24*var(--text-unit))] leading-[calc(26.4*var(--text-unit))] font-bold tracking-[calc(-0.36*var(--text-unit))]'>
+      <h3 className='mt-2 text-[calc(24*var(--text-unit))] leading-heading font-bold tracking-heading'>
         {texts.title}
       </h3>
       <p className='mt-3 text-lg leading-tight font-medium tracking-[-0.01em] text-muted'>

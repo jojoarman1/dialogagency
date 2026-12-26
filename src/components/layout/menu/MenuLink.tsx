@@ -17,7 +17,7 @@ export const MenuLink = ({ href, label, onClick }: MenuLinkProps) => (
       onClick()
       handleSectionLinkClick(event, href)
     }}
-    className='block py-[calc(10*var(--text-unit))] text-[calc(44*var(--text-unit))] leading-none font-bold tracking-[-0.03em]'
+    className='block py-[calc(10*var(--text-unit))] text-[calc(44*var(--text-unit))] leading-none font-bold tracking-heading'
   >
     {label}
   </Link>

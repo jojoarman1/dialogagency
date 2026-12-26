@@ -12,7 +12,7 @@ import { RollingLabel } from './RollingLabel'
 
 const ITEM_CLASS_NAME = 'border-b border-background/10'
 const LINK_CLASS_NAME =
-  'group flex w-full cursor-pointer py-[calc(14*var(--text-unit))] text-left text-[calc(48*var(--text-unit))] leading-none font-bold tracking-[-0.03em] transition-colors hover:text-background/60 max-lg:text-[calc(32*var(--text-unit))]'
+  'group flex w-full cursor-pointer py-[calc(14*var(--text-unit))] text-left text-[calc(48*var(--text-unit))] leading-none font-bold tracking-heading transition-colors hover:text-background/60 max-lg:text-[calc(32*var(--text-unit))]'
 
 export const FooterNav = () => {
   const { locale, dictionary } = useDictionary()

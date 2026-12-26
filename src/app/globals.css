@@ -24,7 +24,7 @@
   --color-signal: var(--signal);
   --color-silver: var(--silver);
   --color-frame: var(--frame);
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-joli-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-ibm-plex-mono), ui-monospace, monospace;
 }
 
@@ -38,6 +38,8 @@
  */
 @theme {
   --spacing: 4rem;
+  --tracking-heading: -0.015em;
+  --leading-heading: 1.15;
 
   --text-xs: max(12px, calc(12 * var(--text-unit)));
   --text-sm: max(12px, calc(14 * var(--text-unit)));
@@ -288,6 +290,7 @@
     width: 200%;
     height: 200vh;
     background-image: url('/grain.png');
+    opacity: 0.5;
     pointer-events: none;
     will-change: transform;
     animation: grain 0.5s steps(6) infinite;

@@ -43,7 +43,7 @@ export const Header = () => {
           href={homePath}
           onClick={event => handleSectionLinkClick(event, homePath)}
           className={clsx(
-            'text-[calc(26*var(--text-unit))] leading-none font-bold tracking-tighter transition-[opacity,visibility]',
+            'text-[calc(26*var(--text-unit))] leading-none font-bold tracking-tight transition-[opacity,visibility]',
             isLogoHidden ? 'invisible opacity-0' : 'pointer-events-auto'
           )}
         >

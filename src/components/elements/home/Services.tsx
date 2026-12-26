@@ -43,7 +43,7 @@ export const Services = () => {
           ))}
         </div>
 
-        <ul className='text-[calc(122*var(--text-unit))] leading-[1.05] font-bold tracking-[-0.03em] max-lg:text-[calc(32*var(--text-unit))]'>
+        <ul className='text-[calc(122*var(--text-unit))] leading-heading font-bold tracking-heading max-lg:text-[calc(32*var(--text-unit))]'>
           {SERVICES.map(service => (
             <ServiceOption
               key={service.id}

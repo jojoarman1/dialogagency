@@ -45,7 +45,7 @@ export const LegalDocument = ({ legal, document }: LegalDocumentProps) => (
           <br />
           {legal.operatorName}
         </p>
-        <span className='text-[calc(26*var(--text-unit))] leading-none font-bold tracking-tighter'>
+        <span className='text-[calc(26*var(--text-unit))] leading-none font-bold tracking-tight'>
           {SITE_CONFIG.name}
         </span>
       </footer>
